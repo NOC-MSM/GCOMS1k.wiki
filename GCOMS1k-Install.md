@@ -1,4 +1,4 @@
-Setup on Archer
+# Setup on Archer
 ```
 ssh jholt@login.archer.ac.uk
 
@@ -27,3 +27,148 @@ ssh-add ~/.ssh/id_rsa
 cd $GIT
 git clone https://github.com/NOC-MSM/GCOMS1k.git
 ```
+
+***
+# XIOS on Archer
+
+better to build properly here
+```
+scp -rp /work/n01/n01/jelt/xios-2.0_r1080 /work/n01/n01/jholt/
+```
+
+***
+# Install NEMO on Archer
+Get NEMO and clean
+```
+cd $WDIR
+#svn co  http://forge.ipsl.jussieu.fr/nemo/svn/NEMO/releases/release-4.0.1@11849 trunk_NEMOGCM_v4.0.1
+#svn co  http://forge.ipsl.jussieu.fr/nemo/svn/NEMO/releases/r4.0/r4.0.2@12860 trunk_NEMOGCM_v4.0.2
+svn co https://forge.ipsl.jussieu.fr/nemo/svn/NEMO/releases/r4.0/r4.0.4 trunk_NEMOGCM_v4.0.4/
+```
+
+##cp source $CDIR/../arch/NOC/  not needed? Need Nico's version of xios
+cd $CDIR/..
+./makenemo -n $CONFIG -m XC_ARCHER_INTEL -j 10 -r AMM12  clean
+
+***
+Additional code
+```
+cp $GIT/$CONFIG/GCOMS1k_templates/cpp_$CONFIG.4.0.4.fcm $CDIR/$CONFIG 
+rmdir  $CDIR/$CONFIG/MY_SRC
+ln -s  $GIT/$CONFIG/MY_SRC_v4.0.4 $CDIR/$CONFIG/MY_SRC
+ln -s  $GIT/$CONFIG/GCOMS1k_templates $CDIR/$CONFIG/GCOMS1k_templates
+ 
+cd $CDIR/..
+
+./makenemo -n $CONFIG -m XC_ARCHER_INTEL -j 10 -r AMM12  
+```
+
+***
+
+Install NEMO tools on Archer
+```
+export PATCHES=$GIT/$CONFIG/STARTFILES/PATCHES
+cd $TDIR/WEIGHTS/src
+patch -b < $PATCHES/scripinterp_mod.patch
+patch -b < $PATCHES/scripinterp.patch
+patch -b < $PATCHES/scrip.patch
+patch -b < $PATCHES/scripshape.patch
+patch -b < $PATCHES/scripgrid.patch
+cd $TDIR
+
+./maketools -m XC_ARCHER_INTEL_XIOS1 -n DOMAINcfg
+./maketools -m XC_ARCHER_INTEL_XIOS1 -n REBUILD_NEMO
+./maketools -m XC_ARCHER_INTEL_XIOS1 -n WEIGHTS
+```
+***
+Install pyNEMO on livljobs6
+```
+export WORK=/work/$USER
+export LD_LIBRARY_PATH=/usr/lib/jvm/jre-1.7.0-openjdk.x86_64/lib/amd64/server:$LD_LIBRARY_PATH
+unset SSH_ASKPASS
+
+module load anaconda/2.1.0  # Want python2
+conda create --name new_env scipy=0.16.0 numpy=1.9.2 matplotlib=1.4.3 basemap netcdf4 libgfortran=1.0.0 
+source activate new_env
+
+conda install -c https://conda.anaconda.org/conda-forge seawater=3.3.4
+conda install -c https://conda.anaconda.org/srikanthnagella thredds_crawler
+conda install -c https://conda.anaconda.org/srikanthnagella pyjnius
+cd $WORK
+git clone https://jpolton@bitbucket.org/jdha/nrct.git nrct  
+cd $WORK/nrct/Python
+```
+To get correct branch
+```
+git checkout Generalise-tide-input
+#git checkout ORCA0083
+```
+To up date
+```
+git pull
+```
+To build
+```
+python setup.py build clean
+python setup.py build
+export PYTHONPATH=/login/$USER/.conda/envs/new_env/lib/python2.7/site-packages/:$PYTHONPATH
+python setup.py install --prefix ~/.conda/envs/new_env
+```
+***
+Access ORCA0083 data on livljobs6
+sshfs on LIVLJOBS6 (requires NOCL to add to fuse group)
+
+```
+exec ssh-agent $SHELL
+ssh-add ~/.ssh/id_rsa_jasmin
+
+export GitTEMPLATES= /work/jholt/Git/GCOMS1k/STARTFILES/TEMPLATES/
+export JASMINDIR=/work/jholt/JASMIN/
+
+mkdir $JASMINDIR
+mkdir $JASMINDIR/ncml_templates/
+
+cd $JASMINDIR
+mkdir NEMO-ORCA0083-N006/  
+mkdir NEMO-ORCA0083-N006-2013_2015/
+mkdir NEMO-ORCA0083-N006-fix-2013/  
+  
+cp $GitTEMPLATES/sym_link_setup-fix .
+cp $GitTEMPLATES/ncml_templates/* ncml_templates/
+cp $GitTEMPLATES/ncml_setup .
+
+sshfs jholt@jasmin-xfer1.ceda.ac.uk:/gws/nopw/j04/nemo_vol1/ORCA0083-N006/means/   $JASMINDIR/NEMO-ORCA0083-N006/  -o default_permissions,uid=18261,gid=18062,umask=022 -o transform_symlinks
+sshfs jholt@jasmin-xfer1.ceda.ac.uk:/gws/nopw/j04/nemo_vol2/ORCA0083-N006/medusa/ $JASMINDIR/NEMO-ORCA0083-N006-2013_2015/  -o default_permissions,uid=18261,gid=18062,umask=022 -o transform_symlinks
+sshfs jholt@jasmin-xfer1.ceda.ac.uk:/gws/nopw/j04/nemo_vol5/jdha/ORCA0083-N006-fix/means/ $JASMINDIR/NEMO-ORCA0083-N006-fix-2013  -o default_permissions,uid=18261,gid=18062,umask=022 -o transform_symlinks
+```
+To unmount:
+```
+fusermount -u $JASMINDIR/NEMO-ORCA0083-N006/  
+fusermount -u $JASMINDIR/NEMO-ORCA0083-N006-2013_2015/  
+fusermount -u $JASMINDIR/NEMO-ORCA0083-N006-fix-2013/
+```
+To set up data access by ncml
+```
+ncml_setup
+sym_link_setup-fix 
+```
+***
+Install GridBuilder
+down load from:
+```
+http://austides.com/wp-content/uploads/GridBuilder_web.exe 
+```
+start matlab
+```
+module load matlab/2016b
+ matlab &
+```
+In matlab click on GridBuilder.mltbx
+Check Add-Ons location in Preferences:
+~/Documents/MATLAB/Add-Ons/Toolboxes/
+
+Get my hack to read GEBCO data
+``
+cp ~/work/Git/GCOMS1k/STARTFILES/Generate_Domains/Mfiles/getUserBathymetry.m  ~/Documents/MATLAB/Add-Ons/Toolboxes/GridBuilder/code/Functions/
+```
+
