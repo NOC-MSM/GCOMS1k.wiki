@@ -67,7 +67,7 @@ cd $INPUTS/$DOMNAM
 scp $DOMNAM\_bathy_meter.nc $DOMNAM\_coordinates.nc jholt@login.archer.ac.uk:$INPUTS_ARCH/$DOMNAM
 ```
 Generate domain_cfg on ARCHER (below)
-``
+```
 rsync  -uvt   login.archer.ac.uk:$INPUTS_ARCH/$DOMNAM/*.nc $INPUTS/$DOMNAM/
 ```
 
@@ -96,6 +96,7 @@ ln  -s  $TDIR/DOMAINcfg/rs .
 ln -s $TDIR/DOMAINcfg/make_domain_cfg.exe .
 
 cp $TEMPLATES/domain_namelist_cfg namelist_cfg
+```
 To find domain size
 ```
 ncdump -h bathy_meter.nc 
