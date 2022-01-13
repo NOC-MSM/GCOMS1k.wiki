@@ -65,7 +65,7 @@ cd $CDIR/..
 
 ***
 
-Install NEMO tools on Archer
+# Install NEMO tools on Archer
 ```
 export PATCHES=$GIT/$CONFIG/STARTFILES/PATCHES
 cd $TDIR/WEIGHTS/src
@@ -81,7 +81,7 @@ cd $TDIR
 ./maketools -m XC_ARCHER_INTEL_XIOS1 -n WEIGHTS
 ```
 ***
-Install pyNEMO on livljobs6
+# Install pyNEMO on livljobs6
 ```
 export WORK=/work/$USER
 export LD_LIBRARY_PATH=/usr/lib/jvm/jre-1.7.0-openjdk.x86_64/lib/amd64/server:$LD_LIBRARY_PATH
@@ -115,7 +115,7 @@ export PYTHONPATH=/login/$USER/.conda/envs/new_env/lib/python2.7/site-packages/:
 python setup.py install --prefix ~/.conda/envs/new_env
 ```
 ***
-Access ORCA0083 data on livljobs6
+# Access ORCA0083 data on livljobs6
 sshfs on LIVLJOBS6 (requires NOCL to add to fuse group)
 
 ```
@@ -153,7 +153,7 @@ ncml_setup
 sym_link_setup-fix 
 ```
 ***
-Install GridBuilder
+# Install GridBuilder
 down load from:
 ```
 http://austides.com/wp-content/uploads/GridBuilder_web.exe 
