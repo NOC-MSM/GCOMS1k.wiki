@@ -1,4 +1,5 @@
 Setup on Archer
+'''
 ssh jholt@login.archer.ac.uk
 
 export CONFIG=GCOMS1k
@@ -25,4 +26,4 @@ ssh-add ~/.ssh/id_rsa
 
 cd $GIT
 git clone https://github.com/NOC-MSM/GCOMS1k.git
-
+'''
