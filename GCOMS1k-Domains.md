@@ -101,7 +101,7 @@ To find domain size
 ```
 ncdump -h bathy_meter.nc 
 ```
-edit namelisyt for domain size 
+edit namelist_cfg for domain size 
 ```
 vi namelist_cfg
 ```
