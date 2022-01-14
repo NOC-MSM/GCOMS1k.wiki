@@ -39,7 +39,7 @@ export LD_LIBRARY_PATH=/usr/lib/jvm/jre-1.7.0-openjdk/lib/amd64/server:$LD_LIBRA
 python setup.py build
 export PYTHONPATH=/login/$USER/.conda/envs/new_env/lib/python2.7/site-packages/:$PYTHONPATH
 python setup.py install --prefix ~/.conda/envs/new_env
-``
+``'
 
 ```
 cd $INPUTS/$DOMNAM
