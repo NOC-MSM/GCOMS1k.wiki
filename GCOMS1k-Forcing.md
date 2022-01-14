@@ -30,16 +30,16 @@ ssh-add ~/.ssh/id_rsa
 cd $WORK/nrct/Python
 git checkout Generalise-tide-input
 vi  $WORK/nrct/Python/pynemo/tide/nemo_bdy_tide3.py
-``
+```
 
-``
+```
 module load anaconda/2.1.0  # Want python2
 source activate new_env
 export LD_LIBRARY_PATH=/usr/lib/jvm/jre-1.7.0-openjdk/lib/amd64/server:$LD_LIBRARY_PATH
 python setup.py build
 export PYTHONPATH=/login/$USER/.conda/envs/new_env/lib/python2.7/site-packages/:$PYTHONPATH
 python setup.py install --prefix ~/.conda/envs/new_env
-``'
+```
 
 ```
 cd $INPUTS/$DOMNAM
