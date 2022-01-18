@@ -1,12 +1,12 @@
 # GCOMS2 Forcing Generation
- <DOMNAM>= e.g. BLZE12 
+ `<DOMNAM>`= e.g. LBay180
 Replace all in this doc for cut-and-paste
 
 ---------------------------------------------------------------------------------------------------------------
 on livljobs6
 
 ```
-export DOMNAM=LBay180
+export DOMNAM=<DOMNAM>
 export CONFIG=GCOMS1k
 export WORK=/work/$USER/
 export WDIR=/projectsa/accord/$CONFIG
@@ -209,7 +209,7 @@ export TEMPLATES=$INPUTS/TEMPLATES
 export CDIR=$WDIR//trunk_NEMOGCM_v4.0.2/CONFIG
 export TDIR=$WDIR//trunk_NEMOGCM_v4.0.2/TOOLS
 
-export DOMNAM=LBay180
+export DOMNAM=<DOMNAM> #eg LBay180
 export  YEARSTART=2000
 
 #need to make INPUTS/TEMPLATES directory in install.
