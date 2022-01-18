@@ -68,22 +68,29 @@ rsync  -uvt   $INPUTS/$DOMNAM/bdydta/FES_Tides/*.nc  login.archer.ac.uk:$INPUTS_
 
 # Initial Conditions (can do while tides are running)
 Livljobs
+```
 module load  matlab/2016b ; matlab &
+```
 ----------------------------------------------------------------
 MATLAB
+```
 cd /work/jholt/Git/GCOMS1k/STARTFILES/Generate_Forcing/Mfiles/
 addpath('/work/jholt/Git/GCOMS1k/STARTFILES/Generate_Domains/Mfiles/');
+
 environment
+```
 Edit and run 
 edit make_initialcondition
 -----------------------------------------------------------------
+```
 DOMNAM=BLZE12_C1
 rsync  -uvt   $INPUTS/$DOMNAM/$DOMNAM*IC*.nc  login.archer.ac.uk:$INPUTS_ARCH/$DOMNAM
-
+```
 ---------------------------------------------------------------------------------------------------------------
 3D baroclinic: Livljobs6
 ------------------------------------------------------------------
 Access ORCA0083 data
+```
 sshfs on LIVLJOBS6 (requires NOCL to add to fuse group)
 exec ssh-agent $SHELL
 ssh-add ~/.ssh/id_rsa_jasmin
@@ -91,12 +98,13 @@ ssh-add ~/.ssh/id_rsa_jasmin
 sshfs $USER@jasmin-xfer1.ceda.ac.uk:/gws/nopw/j04/nemo_vol1/ORCA0083-N006/means/   $JASMINDIR/NEMO-ORCA0083-N006/  -o default_permissions,uid=18261,gid=18062,umask=022 -o transform_symlinks
 sshfs $USER@jasmin-xfer1.ceda.ac.uk:/gws/nopw/j04/nemo_vol2/ORCA0083-N006/medusa/ $JASMINDIR/NEMO-ORCA0083-N006-2013_2015/  -o default_permissions,uid=18261,gid=18062,umask=022 -o transform_symlinks
 sshfs $USER@jasmin-xfer1.ceda.ac.uk:/gws/nopw/j04/nemo_vol5/jdha/ORCA0083-N006-fix/means/ $JASMINDIR/NEMO-ORCA0083-N006-fix-2013  -o default_permissions,uid=18261,gid=18062,umask=022 -o transform_symlinks
-
+```
 #To unmount:
+```
 fusermount -u $JASMINDIR/NEMO-ORCA0083-N006/  
 fusermount -u $JASMINDIR/NEMO-ORCA0083-N006-2013_2015/  
 fusermount -u $JASMINDIR/NEMO-ORCA0083-N006-fix-2013/
-
+```
 ------------------------------------------------------------------
 Get correct pynemo version
 module load anaconda/2.1.0  # Want python2
