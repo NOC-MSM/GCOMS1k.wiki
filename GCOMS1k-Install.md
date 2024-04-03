@@ -167,8 +167,8 @@ In matlab click on GridBuilder.mltbx
 Check Add-Ons location in Preferences:
 ~/Documents/MATLAB/Add-Ons/Toolboxes/
 
-Get my hack to read GEBCO data
-``
+Get my hack to read GEBCO data - NOTE 03/04/2024 : I'm note sure this is still needed (or may be incompatible with latest verison)
+```
 cp ~/work/Git/GCOMS1k/STARTFILES/Generate_Domains/Mfiles/getUserBathymetry.m  ~/Documents/MATLAB/Add-Ons/Toolboxes/GridBuilder/code/Functions/
 ```
 
