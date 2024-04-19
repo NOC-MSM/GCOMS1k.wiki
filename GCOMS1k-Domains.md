@@ -20,7 +20,7 @@ mkdir -p $INPUTS/$DOMNAM
 
 ```
 exec ssh-agent $SHELL 
-ssh-add ~/.ssh/id_rsa
+ssh-add ~/.ssh/id_rsa_archer
 ```
 
 ```
