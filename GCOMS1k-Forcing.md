@@ -22,7 +22,7 @@ export JASMINDIR=$WORK/JASMIN/
 ln -s $GitTEMPLATES $TEMPLATES
 
 exec ssh-agent $SHELL 
-ssh-add ~/.ssh/id_rsa
+ssh-add ~/.ssh/id_rsa_archer
 ```
 
 # Tides
