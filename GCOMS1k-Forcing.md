@@ -62,8 +62,8 @@ pynemo -s namelist.bdy
 ```
 
 ```
-ssh  login.archer.ac.uk mkdir -p $INPUTS_ARCH/$DOMNAM/bdydta/FES_Tides/
-rsync  -uvt   $INPUTS/$DOMNAM/bdydta/FES_Tides/*.nc  login.archer.ac.uk:$INPUTS_ARCH/$DOMNAM/bdydta/FES_Tides/
+ssh  login.archer2.ac.uk mkdir -p $INPUTS_ARCH/$DOMNAM/bdydta/FES_Tides/
+rsync  -uvt   $INPUTS/$DOMNAM/bdydta/FES_Tides/*.nc  login.archer2.ac.uk:$INPUTS_ARCH/$DOMNAM/bdydta/FES_Tides/
 ```
 
 # Initial Conditions (can do while tides are running)
