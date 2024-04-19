@@ -37,6 +37,7 @@ git clone https://github.com/NOC-MSM/GCOMS1k
 # Install XIOS
 Following SE-NEMO
 ```
+cd $WDIR
 svn co http://forge.ipsl.jussieu.fr/ioserver/svn/XIOS/branchs/xios-2.5@1964 xios
 cd xios
 cp $REPO_DIR/arch/xios/2.5/* ./arch
