@@ -112,7 +112,7 @@ vi namelist_cfg
 ```
 run domain_cfg tool
 ```
-qsub -q short rs
+sbatch make_domain.slurm
 ```
 tidy when done
 ```
