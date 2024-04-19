@@ -24,8 +24,9 @@ mkdir $GIT
 ```
 Enable Git and clone the repository
 ```
+
 exec ssh-agent $SHELL 
-ssh-add ~/.ssh/id_rsa
+ssh-add ~/.ssh/id_ed25519
 
 cd  $GIT
 git clone https://github.com/NOC-MSM/GCOMS1k
