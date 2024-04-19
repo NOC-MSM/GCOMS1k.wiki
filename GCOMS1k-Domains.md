@@ -15,7 +15,7 @@ export INPUTS=$WDIR/INPUTS
 export  OUTPUTS=$WDIR/OUTPUTS
 export INPUTS_ARCH=/work/n01/n01/$USER/$CONFIG/INPUTS/
 export CDIR_ARCH=/work/n01/n01/$USER/$CONFIG/nemo/cfgs/$CONFIG
-mkdir -p $INPUTS/$CONFIG
+mkdir -p $INPUTS/$DOMNAM
 ```
 
 ```
@@ -62,7 +62,7 @@ MOMZ30_bathy_meter.nc  MOMZ30_coordinates.nc
 
 On Livljobs6
 ```
-ssh jholt@login.archer.ac.uk mkdir $INPUTS_ARCH/$DOMNAM
+ssh jholt@login2.archer.ac.uk mkdir $INPUTS_ARCH/$DOMNAM
 cd $INPUTS/$DOMNAM
 scp $DOMNAM\_bathy_meter.nc $DOMNAM\_coordinates.nc jholt@login.archer.ac.uk:$INPUTS_ARCH/$DOMNAM
 ```
