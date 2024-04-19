@@ -41,11 +41,38 @@ cd xios
 cp $REPO_DIR/arch/xios/2.5/* ./arch
 ./make_xios --full --prod --arch ${HPC_TARG}-${COMPILER}-${MPI_TARG} --netcdf_lib netcdf4_par --job 10
 export XIOS_DIR=$WDIR/xios
-
+```
+# Install NEMO
 ```
 cd $WDIR
 export NEMO_VER=4.0.4
 svn co http://forge.ipsl.jussieu.fr/nemo/svn/NEMO/branches/UKMO/NEMO_4.0.4_mirror nemo
+```
+Make directores
+```
+mkdir $CONFIG_DIR
+cd $CONFIG_DIR
+cp -r $REPO_DIR/EXPREF/ EXPREF
+cd $CONFIG_DIR/EXPREF
+
+mkdir meta_out
+mkdir RESTARTS
+mkdir OUTPUTS
+mkdir OUTPUTS_PROCESSED
+mkdir OUTPUTS_ZIP
+
+ln -s $XIOS_DIR/bin/xios_server.exe $CONFIG_DIR/EXPREF/xios_server.exe
+
+cp -r $REPO_DIR/MY_SRC_v$NEMO_VER $CONFIG_DIR/MY_SRC
+```
+Compile
+
+```
+cd $WDIR/nemo
+./makenemo -m ${HPC_TARG}-${COMPILER}-${MPI_TARG} -r se-eORCA025 -j 16
+```
+
+
 
 ***
 
