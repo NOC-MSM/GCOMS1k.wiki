@@ -14,12 +14,12 @@ export INPUTS=$WDIR/INPUTS
 export  OUTPUTS=$WDIR/OUTPUTS
 export INPUTS_ARCH=/work/n01/n01/$USER/$CONFIG/INPUTS/
 export CDIR_ARCH=/work/n01/n01/$USER/$CONFIG/trunk_NEMOGCM_r8395/CONFIG
-export TEMPLATES=$INPUTS/TEMPLATES
-export GitTEMPLATES=$WORK/Git/GCOMS1k/STARTFILES/TEMPLATES/
+export TEMPLATES=$WORK/$USER/Git/GCOMS1k/STARTFILES/TEMPLATES/
+
 export ORCA0083=$WDIR/DATA_SOURCES/ORCA0083
 export JASMINDIR=$WORK/JASMIN/
 
-ln -s $GitTEMPLATES $TEMPLATES
+
 
 exec ssh-agent $SHELL 
 ssh-add ~/.ssh/id_rsa_archer
@@ -204,13 +204,12 @@ export WORK=/work/n01/n01
 export WDIR=$WORK/$USER/$CONFIG
 export INPUTS=$WDIR/INPUTS
 export TEMPLATES=$INPUTS/TEMPLATES
-#export CDIR=$WDIR//trunk_NEMOGCM_r8395/CONFIG
-#export TDIR=$WDIR//trunk_NEMOGCM_r8395/TOOLS
-export CDIR=$WDIR//trunk_NEMOGCM_v4.0.2/CONFIG
-export TDIR=$WDIR//trunk_NEMOGCM_v4.0.2/TOOLS
+
+export CDIR=$WDIR/nemo/cfgs/$CONFIG/
+export TDIR=$WDIR/nemo/tools/
 
 export DOMNAM=<DOMNAM> #eg LBay180
-export  YEARSTART=2000
+export  YEARSTART=1995
 
 #need to make INPUTS/TEMPLATES directory in install.
 #contains:
