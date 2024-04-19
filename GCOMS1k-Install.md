@@ -5,8 +5,8 @@ export WORK=/work/n01/n01/$USER
 export WDIR=$WORK/$CONFIG
 export INPUTS=$WDIR/INPUTS
 export START_FILES=$WDIR/START_FILES
-export CDIR=$WDIR/trunk_NEMOGCM_v4.0.4/cfgs
-export TDIR=$WDIR/trunk_NEMOGCM_v4.0.4/tools
+export CDIR=$WDIR/nemo/cfgs
+export TDIR=$WDIR/nemo/tools
 export GIT=$WORK/Git/
 export TMPLD=$CDIR/$CONFIG/GCOMS1k_templates
 export $REPO_DIR=$GIT/GCOMS1k
@@ -39,6 +39,7 @@ Following SE-NEMO
 svn co http://forge.ipsl.jussieu.fr/ioserver/svn/XIOS/branchs/xios-2.5@1964 xios
 cd xios
 cp $REPO_DIR/arch/xios/2.5/* ./arch
+. $REPO_DIR/scripts/env/${HPC_TARG}/${COMPILER}-${MPI_TARG}-ucx
 ./make_xios --full --prod --arch ${HPC_TARG}-${COMPILER}-${MPI_TARG} --netcdf_lib netcdf4_par --job 10
 export XIOS_DIR=$WDIR/xios
 ```
@@ -80,13 +81,22 @@ Compile
 
 ```
 cd $WDIR/nemo
+. $REPO_DIR/scripts/env/${HPC_TARG}/${COMPILER}-${MPI_TARG}-ucx
 ./makenemo -m ${HPC_TARG}-${COMPILER}-${MPI_TARG} -r se-eORCA025 -j 16
 ```
 
 ***
 
 # Install NEMO tools on Archer
+
+Switch to cray compiler
 ```
+export COMPILER=cray
+. $REPO_DIR/scripts/env/${HPC_TARG}/${COMPILER}-${MPI_TARG}-ucx
+```
+
+```
+
 export PATCHES=$GIT/$CONFIG/STARTFILES/PATCHES
 cd $TDIR/WEIGHTS/src
 patch -b < $PATCHES/scripinterp_mod.patch
@@ -96,9 +106,9 @@ patch -b < $PATCHES/scripshape.patch
 patch -b < $PATCHES/scripgrid.patch
 cd $TDIR
 
-./maketools -m XC_ARCHER_INTEL_XIOS1 -n DOMAINcfg
-./maketools -m XC_ARCHER_INTEL_XIOS1 -n REBUILD_NEMO
-./maketools -m XC_ARCHER_INTEL_XIOS1 -n WEIGHTS
+./maketools -m ${HPC_TARG}-${COMPILER}-${MPI_TARG} -n DOMAINcfg
+./maketools -m  ${HPC_TARG}-${COMPILER}-${MPI_TARG} -n REBUILD_NEMO
+./maketools -m  ${HPC_TARG}-${COMPILER}-${MPI_TARG} -n WEIGHTS
 ```
 ***
 # Install pyNEMO on livljobs6
