@@ -87,7 +87,7 @@ edit make_initialcondition
 -----------------------------------------------------------------
 ```
 DOMNAM=BLZE12_C1
-rsync  -uvt   $INPUTS/$DOMNAM/$DOMNAM*IC*.nc  login.archer.ac.uk:$INPUTS_ARCH/$DOMNAM
+rsync  -uvt   $INPUTS/$DOMNAM/$DOMNAM*IC*.nc  login.archer2.ac.uk:$INPUTS_ARCH/$DOMNAM
 ```
 ---------------------------------------------------------------------------------------------------------------
 # 3D baroclinic: Livljobs6
@@ -157,7 +157,7 @@ $TEMPLATES/run_pynemo_years.scr 1996 2012
 --------
 ```
 mv bdydta/coordinates.bdy.nc bdydta/$DOMNAM\_coordinates.bdy.nc 
-rsync  -uvt   $INPUTS/$DOMNAM/bdydta/*.nc  login.archer.ac.uk:$INPUTS_ARCH/$DOMNAM/bdydta/
+rsync  -uvt   $INPUTS/$DOMNAM/bdydta/*.nc  login.archer2.ac.uk:$INPUTS_ARCH/$DOMNAM/bdydta/
 ```
 ---------------------------------------------------------------------------------------------------------------
 # Atmopsheric Forcing
