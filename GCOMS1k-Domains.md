@@ -77,12 +77,13 @@ On archer
 export CONFIG=GCOMS1k
 export WORK=/work/n01/n01
 export WDIR=$WORK/$USER/$CONFIG
-export REPO_DIR=
+export REPO_DIR=$WORK/$USER/Git/GCOMS1k
+
 export INPUTS=$WDIR/INPUTS
-export TEMPLATES=$INPUTS/TEMPLATES
-export CDIR=$WDIR//trunk_NEMOGCM_r8395/CONFIG
-export TDIR=$WDIR//trunk_NEMOGCM_r8395/TOOLS
-export DOMNAM=MOMZ30
+export TEMPLATES=$REPO_DIR/STARTFILES/TEMPLATES
+export CDIR=$WDIR/nemo/CONFIG
+export TDIR=$WDIR/nemo/tools
+export DOMNAM=GTHI35_2
 
 export HPC_TARG=archer2
 export COMPILER=cray
