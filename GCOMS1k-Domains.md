@@ -82,9 +82,11 @@ export TEMPLATES=$INPUTS/TEMPLATES
 export CDIR=$WDIR//trunk_NEMOGCM_r8395/CONFIG
 export TDIR=$WDIR//trunk_NEMOGCM_r8395/TOOLS
 export DOMNAM=MOMZ30
-module swap PrgEnv-cray PrgEnv-intel
-module unload cray-netcdf
-module load cray-netcdf-hdf5parallel cray-hdf5-parallel
+
+export HPC_TARG=archer2
+export COMPILER=cray
+export MPI_TARG=mpich
+
 
 cd $INPUTS/$DOMNAM
 
