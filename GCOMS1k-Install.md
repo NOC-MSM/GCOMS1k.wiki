@@ -7,6 +7,7 @@ export INPUTS=$WDIR/INPUTS
 export START_FILES=$WDIR/START_FILES
 export CDIR=$WDIR/nemo/cfgs
 export TDIR=$WDIR/nemo/tools
+export CONFIG_DIR=$WDIR/nemo/cfgs/$CONFIG
 export GIT=$WORK/Git/
 export TMPLD=$CDIR/$CONFIG/GCOMS1k_templates
 export $REPO_DIR=$GIT/GCOMS1k
