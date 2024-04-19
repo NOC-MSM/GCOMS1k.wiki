@@ -62,9 +62,9 @@ MOMZ30_bathy_meter.nc  MOMZ30_coordinates.nc
 
 On Livljobs6
 ```
-ssh jholt@login2.archer.ac.uk mkdir $INPUTS_ARCH/$DOMNAM
+ssh jholt@login2.archer2.ac.uk mkdir $INPUTS_ARCH/$DOMNAM
 cd $INPUTS/$DOMNAM
-scp $DOMNAM\_bathy_meter.nc $DOMNAM\_coordinates.nc jholt@login.archer.ac.uk:$INPUTS_ARCH/$DOMNAM
+scp $DOMNAM\_bathy_meter.nc $DOMNAM\_coordinates.nc jholt@login.archer2.ac.uk:$INPUTS_ARCH/$DOMNAM
 ```
 Generate domain_cfg on ARCHER (below)
 ```
