@@ -64,6 +64,14 @@ mkdir OUTPUTS_ZIP
 ln -s $XIOS_DIR/bin/xios_server.exe $CONFIG_DIR/EXPREF/xios_server.exe
 
 cp -r $REPO_DIR/MY_SRC_v$NEMO_VER $CONFIG_DIR/MY_SRC
+
+cd $WDIR/nemo
+cp  $REPO_DIR/arch/nemo/$NEMO_VER/* arch
+# Dirty fix to hard wire path otherwise user will have to set XIOS_DIR in every new shell session
+sed -i "s?XXX_XIOS_DIR_XXX?$XIOS_DIR?" ./arch/arch-${HPC_TARG}-${COMPILER}-${MPI_TARG}.fcm
+
+cp $REPO_DIR/GCOMS1k_templates/cpp_GCOMS1k.4.0.4.fcm  $CONFIG_DIR/cpp_GCOMS1k.fcm
+echo 'GCOMS1k OCE ICE' >> $WDIR/nemo/cfgs/work_cfgs.txt
 ```
 Compile
 
