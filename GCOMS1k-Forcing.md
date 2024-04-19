@@ -1,4 +1,4 @@
-# GCOMS2 Forcing Generation
+# GCOMS1k Forcing Generation
  `<DOMNAM>`= e.g. LBay180
 Replace all in this doc for cut-and-paste
 
