@@ -22,7 +22,7 @@ mkdir $INPUTS
 mkdir $START_FILES
 mkdir $GIT
 ```
-Enable Git and cloen the repository
+Enable Git and clone the repository
 ```
 exec ssh-agent $SHELL 
 ssh-add ~/.ssh/id_rsa
@@ -33,26 +33,34 @@ git clone https://github.com/NOC-MSM/GCOMS1k
 
 ***
 # XIOS on Archer
+# Install XIOS
+Following SE-NEMO
+```
+svn co http://forge.ipsl.jussieu.fr/ioserver/svn/XIOS/branchs/xios-2.5@1964 xios
+cd xios
+cp $REPO_DIR/arch/xios/2.5/* ./arch
+./make_xios --full --prod --arch ${HPC_TARG}-${COMPILER}-${MPI_TARG} --netcdf_lib netcdf4_par --job 10
+export XIOS_DIR=$WDIR/xios
 
-better to build properly here
 ```
-scp -rp /work/n01/n01/jelt/xios-2.0_r1080 /work/n01/n01/jholt/
-```
+
 
 ***
-# Install NEMO on Archer
-Get NEMO and clean
-```
-cd $WDIR
-#svn co  http://forge.ipsl.jussieu.fr/nemo/svn/NEMO/releases/release-4.0.1@11849 trunk_NEMOGCM_v4.0.1
-#svn co  http://forge.ipsl.jussieu.fr/nemo/svn/NEMO/releases/r4.0/r4.0.2@12860 trunk_NEMOGCM_v4.0.2
-svn co https://forge.ipsl.jussieu.fr/nemo/svn/NEMO/releases/r4.0/r4.0.4 trunk_NEMOGCM_v4.0.4/
-```
+# Install NEMO on Archer2
+export NEMO_VER=4.0.4
+svn co http://forge.ipsl.jussieu.fr/nemo/svn/NEMO/releases/r4.0/r$NEMO_VER --depth empty nemo
+svn co http://forge.ipsl.jussieu.fr/nemo/svn/NEMO/releases/r4.0/r$NEMO_VER/src --depth infinity nemo/src
+svn co http://forge.ipsl.jussieu.fr/nemo/svn/NEMO/releases/r4.0/r$NEMO_VER/cfgs/SHARED nemo/cfgs/SHARED
+svn export http://forge.ipsl.jussieu.fr/nemo/svn/NEMO/releases/r4.0/r$NEMO_VER/cfgs/ref_cfgs.txt nemo/cfgs/ref_cfgs.txt
 
-##cp source $CDIR/../arch/NOC/  not needed? Need Nico's version of xios
-cd $CDIR/..
-./makenemo -n $CONFIG -m XC_ARCHER_INTEL -j 10 -r AMM12  clean
-
+ for ext_name in mk FCM IOIPSL
+   do
+   ext=`svn propget svn:externals | grep $ext_name | cut -c2-`
+   svn co http://forge.ipsl.jussieu.fr/nemo/svn/$ext
+ done
+ ext=`svn propget svn:externals | grep makenemo | cut -c2-`
+ svn export http://forge.ipsl.jussieu.fr/nemo/svn/$ext
+ ;;
 ***
 Additional code
 ```
