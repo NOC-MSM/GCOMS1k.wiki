@@ -72,7 +72,7 @@ rsync  -uvt   login.archer.ac.uk:$INPUTS_ARCH/$DOMNAM/*.nc $INPUTS/$DOMNAM/
 ```
 
 # Generate DOMCFG
-On archer
+On archer2
 ```
 export CONFIG=GCOMS1k
 export WORK=/work/n01/n01
@@ -100,6 +100,7 @@ ln  -s  $TDIR/DOMAINcfg/rs .
 ln -s $TDIR/DOMAINcfg/make_domain_cfg.exe .
 
 cp $TEMPLATES/domain_namelist_cfg namelist_cfg
+cp $REPO_DIR/scripts/make_domain.slurm .
 ```
 To find domain size
 ```
