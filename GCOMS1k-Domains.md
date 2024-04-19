@@ -14,7 +14,7 @@ export WDIR=/projectsa/accord/$CONFIG
 export INPUTS=$WDIR/INPUTS
 export  OUTPUTS=$WDIR/OUTPUTS
 export INPUTS_ARCH=/work/n01/n01/$USER/$CONFIG/INPUTS/
-export CDIR_ARCH=/work/n01/n01/$USER/$CONFIG/trunk_NEMOGCM_r8395/CONFIG
+export CDIR_ARCH=/work/n01/n01/$USER/$CONFIG/nemo/cfgs/$CONFIG
 mkdir -p $INPUTS/$CONFIG
 ```
 
