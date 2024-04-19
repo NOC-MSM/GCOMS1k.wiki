@@ -191,9 +191,9 @@ python OFFICIAL_Generate_NEMO_Forcing_NEWERA.py   #doesnt work on livljobs8
 ```
 
 ```
-ssh login.archer.ac.uk mkdir $INPUTS_ARCH/$DOMNAM/metdta/
+ssh login.archer2.ac.uk mkdir $INPUTS_ARCH/$DOMNAM/metdta/
 
-rsync  -uvt $INPUTS/$DOMNAM/metdta/* login.archer.ac.uk:$INPUTS_ARCH/$DOMNAM/metdta/
+rsync  -uvt $INPUTS/$DOMNAM/metdta/* login.archer2.ac.uk:$INPUTS_ARCH/$DOMNAM/metdta/
 ```
 -----------------------------------------------------------------------------------------------
 On ARCHER
