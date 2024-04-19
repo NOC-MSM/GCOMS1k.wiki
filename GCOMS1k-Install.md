@@ -32,7 +32,7 @@ git clone https://github.com/NOC-MSM/GCOMS1k
 ```
 
 ***
-# XIOS on Archer
+
 # Install XIOS
 Following SE-NEMO
 ```
@@ -43,24 +43,12 @@ cp $REPO_DIR/arch/xios/2.5/* ./arch
 export XIOS_DIR=$WDIR/xios
 
 ```
-
+cd $WDIR
+export NEMO_VER=4.0.4
+svn co http://forge.ipsl.jussieu.fr/nemo/svn/NEMO/branches/UKMO/NEMO_4.0.4_mirror nemo
 
 ***
-# Install NEMO on Archer2
-export NEMO_VER=4.0.4
-svn co http://forge.ipsl.jussieu.fr/nemo/svn/NEMO/releases/r4.0/r$NEMO_VER --depth empty nemo
-svn co http://forge.ipsl.jussieu.fr/nemo/svn/NEMO/releases/r4.0/r$NEMO_VER/src --depth infinity nemo/src
-svn co http://forge.ipsl.jussieu.fr/nemo/svn/NEMO/releases/r4.0/r$NEMO_VER/cfgs/SHARED nemo/cfgs/SHARED
-svn export http://forge.ipsl.jussieu.fr/nemo/svn/NEMO/releases/r4.0/r$NEMO_VER/cfgs/ref_cfgs.txt nemo/cfgs/ref_cfgs.txt
 
- for ext_name in mk FCM IOIPSL
-   do
-   ext=`svn propget svn:externals | grep $ext_name | cut -c2-`
-   svn co http://forge.ipsl.jussieu.fr/nemo/svn/$ext
- done
- ext=`svn propget svn:externals | grep makenemo | cut -c2-`
- svn export http://forge.ipsl.jussieu.fr/nemo/svn/$ext
- ;;
 ***
 Additional code
 ```
