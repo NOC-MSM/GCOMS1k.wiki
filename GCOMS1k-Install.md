@@ -85,7 +85,7 @@ Compile
 ```
 cd $WDIR/nemo
 . $REPO_DIR/scripts/env/${HPC_TARG}/${COMPILER}-${MPI_TARG}-ucx
-./makenemo -m ${HPC_TARG}-${COMPILER}-${MPI_TARG} -r se-eORCA025 -j 16
+./makenemo -m ${HPC_TARG}-${COMPILER}-${MPI_TARG} -r $CONFIG -j 16
 ```
 
 ***
