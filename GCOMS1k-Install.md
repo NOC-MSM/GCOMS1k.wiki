@@ -52,7 +52,7 @@ Make directores
 ```
 mkdir $CONFIG_DIR
 cd $CONFIG_DIR
-cp -r $REPO_DIR/EXPREF/ EXPREF
+mkdir EXPREF
 cd $CONFIG_DIR/EXPREF
 
 mkdir meta_out
@@ -60,6 +60,9 @@ mkdir RESTARTS
 mkdir OUTPUTS
 mkdir OUTPUTS_PROCESSED
 mkdir OUTPUTS_ZIP
+cp $REPO_DIR/GCOMS1k_templates/*.xml .
+cp $REPO_DIR/GCOMS1k_templates/namelist_cfg_domain_v$NEMO_VER namelist_cfg_domain
+cp $REPO_DIR/GCOMS1k_templates/namelist_ref_v$NEMO_VER namelist_ref
 
 ln -s $XIOS_DIR/bin/xios_server.exe $CONFIG_DIR/EXPREF/xios_server.exe
 
@@ -78,23 +81,6 @@ Compile
 ```
 cd $WDIR/nemo
 ./makenemo -m ${HPC_TARG}-${COMPILER}-${MPI_TARG} -r se-eORCA025 -j 16
-```
-
-
-
-***
-
-***
-Additional code
-```
-cp $GIT/$CONFIG/GCOMS1k_templates/cpp_$CONFIG.4.0.4.fcm $CDIR/$CONFIG 
-rmdir  $CDIR/$CONFIG/MY_SRC
-ln -s  $GIT/$CONFIG/MY_SRC_v4.0.4 $CDIR/$CONFIG/MY_SRC
-ln -s  $GIT/$CONFIG/GCOMS1k_templates $CDIR/$CONFIG/GCOMS1k_templates
- 
-cd $CDIR/..
-
-./makenemo -n $CONFIG -m XC_ARCHER_INTEL -j 10 -r AMM12  
 ```
 
 ***
