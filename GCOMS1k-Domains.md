@@ -77,6 +77,7 @@ On archer
 export CONFIG=GCOMS1k
 export WORK=/work/n01/n01
 export WDIR=$WORK/$USER/$CONFIG
+export REPO_DIR=
 export INPUTS=$WDIR/INPUTS
 export TEMPLATES=$INPUTS/TEMPLATES
 export CDIR=$WDIR//trunk_NEMOGCM_r8395/CONFIG
@@ -86,7 +87,7 @@ export DOMNAM=MOMZ30
 export HPC_TARG=archer2
 export COMPILER=cray
 export MPI_TARG=mpich
-
+. $REPO_DIR/scripts/env/${HPC_TARG}/${COMPILER}-${MPI_TARG}-ucx
 
 cd $INPUTS/$DOMNAM
 
