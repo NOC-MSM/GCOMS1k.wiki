@@ -15,14 +15,17 @@ On ARCHER
  export WDIR=$WORK/$CONFIG
  export INPUTS=$WDIR/INPUTS
  export TEMPLATES=$INPUTS/TEMPLATES
- export CDIR=$WDIR/trunk_NEMOGCM_v4.0.2/cfgs
- export TDIR=$WDIR//trunk_NEMOGCM_v4.0.2/tools
+ export CDIR=$WDIR/nemo/cfgs
+ export TDIR=$WDIR/nemo/tools
  export EXP=$CDIR/$CONFIG/$DOMNAM\_$EXPNUM 
  export EXP=$CDIR/$CONFIG/$DOMNAM\_$EXPNUM
- export TMPLD=$CDIR/$CONFIG/GCOMS1k_templates
+ export TMPLD=$REPO_DIR/GCOMS1k_templates
  export STARTYEAR=1995
  export GIT=$WORK/Git/
  export REPO_DIR=$GIT/GCOMS1k
+ export HPC_TARG=archer2
+ export COMPILER=gnu
+ export MPI_TARG=mpich
 ```
 set up environment
 ```
@@ -33,8 +36,8 @@ set up environment
 ```
 cd $EXP
 
-ln -s /work/n01/n01/nibrun/NEMO/xios-2.0/bin/xios_server.exe $EXP/xios_server.exe 
-ln -s $CDIR/$CONFIG/BLD/bin/nemo.exe opa
+ln -s $WDIR/xios/bin/xios_server.exe $EXP/xios_server.exe 
+ln -s $CDIR/$CONFIG/BLD/bin/nemo.exe nemo
 
 ln -s $INPUTS/$DOMNAM/bdydta   bdydta
 ln -s $INPUTS/$DOMNAM/metdta   metdta
@@ -42,11 +45,14 @@ ln -s  $INPUTS/$DOMNAM/$DOMNAM\_IC_v1_ORCA0083-N06_$STARTYEAR.nc initcd_votemper
 ln -s  $INPUTS/$DOMNAM/$DOMNAM\_IC_v1_ORCA0083-N06_$STARTYEAR.nc initcd_vosaline.nc
 ln -s $INPUTS/$DOMNAM/bdydta/$DOMNAM\_coordinates.bdy.nc coordinates.bdy.nc
 ln -s $INPUTS/$DOMNAM/$DOMNAM\_domain_cfg.nc domain_cfg.nc 
-ln -s $INPUTS/$DOMNAM/$DOMNAM\_rivertest_v3.nc runoff.nc
+ln -s $INPUTS/$DOMNAM/$DOMNAM\_rivertest_v4.nc runoff.nc
 mkdir rst
 cp $TMPLD/*.xml .
-ln -s  $TMPLD/namelist_ref_v4.0.2 namelist_ref
-cat $TMPLD/namelist_cfg_domain_v4.0.2 | sed  "s,__STARTDATE__,$STARTYEAR,g"  | sed  "s,__DOMNAM__,$DOMNAM,g"   > namelist_cfg_template
+ln -s  $TMPLD/namelist_ref_v4.0.4 namelist_ref
+cat $TMPLD/namelist_cfg_domain_v4.0.4 | sed  "s,__STARTDATE__,$STARTYEAR,g"  | sed  "s,__DOMNAM__,$DOMNAM,g"   > namelist_cfg_template
+```
+Get run scripts
+```
 cp $TMPLD/monthlyrun*.pbd .
 cat $TMPLD/monthlyrun.pbs_template  | sed  "s,__DOMNAM__,$DOMNAM,g" > monthlyrun.pbs  
 cp $TMPLD/run_nemo.sh  .
