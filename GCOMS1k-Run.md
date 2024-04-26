@@ -2,7 +2,7 @@ GCOMS2 Running an experiment
 
 ```
 exec ssh-agent $SHELL 
-ssh-add ~/.ssh/id_rsa
+ssh-add ~/.ssh/id_ed25519
 ```
 On ARCHER
 ---------------------------------------------------------------------------------------------------------------
@@ -10,7 +10,7 @@ On ARCHER
 ``` 
  export CONFIG=GCOMS1k
  export DOMNAM=<DOMNAM> #e.g. GTHI35
- export EXPNUM=02
+ export EXPNUM=01
  export WORK=/work/n01/n01/$USER
  export WDIR=$WORK/$CONFIG
  export INPUTS=$WDIR/INPUTS
