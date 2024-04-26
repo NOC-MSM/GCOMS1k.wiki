@@ -270,6 +270,6 @@ river_forcing.m
 ```
 -----------------------------------------------------------------
 ```
-rsync  -uvt $INPUTS/$DOMNAM/$DOMNAM\_riv*.nc login.archer.ac.uk:$INPUTS_ARCH/$DOMNAM/
+rsync  -uvt $INPUTS/$DOMNAM/$DOMNAM\_riv*.nc login.archer2.ac.uk:$INPUTS_ARCH/$DOMNAM/
 ```
 ----------------------------------------------------------------------------------
