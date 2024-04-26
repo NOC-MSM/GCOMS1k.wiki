@@ -21,10 +21,12 @@ On ARCHER
  export EXP=$CDIR/$CONFIG/$DOMNAM\_$EXPNUM
  export TMPLD=$CDIR/$CONFIG/GCOMS1k_templates
  export STARTYEAR=1995
- module swap PrgEnv-cray PrgEnv-intel
- module unload cray-netcdf
- module load cray-netcdf-hdf5parallel cray-hdf5-parallel
-
+ export GIT=$WORK/Git/
+ export REPO_DIR=$GIT/GCOMS1k
+```
+set up environment
+```
+. $REPO_DIR/scripts/env/${HPC_TARG}/${COMPILER}-${MPI_TARG}-ucx
  mkdir -p  $EXP
 ```
 
